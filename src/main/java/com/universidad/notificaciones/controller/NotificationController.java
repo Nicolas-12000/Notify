@@ -17,6 +17,11 @@ public class NotificationController {
 
     private final NotificationService service;
 
+    @PostMapping("/users")
+    public ResponseEntity<com.universidad.notificaciones.model.User> createUser(@RequestBody com.universidad.notificaciones.model.User user) {
+        return ResponseEntity.ok(service.createUser(user));
+    }
+
     @PostMapping("/email")
     public ResponseEntity<NotificationResponseDto> sendEmail(@Valid @RequestBody NotificationRequestDto dto) {
         return ResponseEntity.ok(service.sendEmail(dto));

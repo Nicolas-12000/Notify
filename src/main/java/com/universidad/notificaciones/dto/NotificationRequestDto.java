@@ -17,8 +17,8 @@ public class NotificationRequestDto {
     @NotBlank(message = "Code is required")
     private String code;
 
-    @NotBlank(message = "Recipient is required")
-    private String recipient;
+    @NotNull(message = "User ID is required")
+    private Long userId;
 
     @NotBlank(message = "Message is required")
     private String message;

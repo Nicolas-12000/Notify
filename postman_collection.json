@@ -7,6 +7,36 @@
 	},
 	"item": [
 		{
+			"name": "Create User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Juan Perez\",\n    \"email\": \"juan.perez@universidad.edu\",\n    \"phoneNumber\": \"+573001234567\",\n    \"deviceToken\": \"token_abc_123\",\n    \"role\": \"STUDENT\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/notifications/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"notifications",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "Send Email Notification",
 			"request": {
 				"method": "POST",
@@ -18,7 +48,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"code\": \"NOT-001\",\n    \"recipient\": \"Juan Perez\",\n    \"message\": \"Sus calificaciones de Matemáticas han sido publicadas.\",\n    \"type\": \"GRADE_PUBLICATION\",\n    \"emailAddress\": \"juan.perez@universidad.edu\",\n    \"subject\": \"Publicación de Calificaciones\",\n    \"ccList\": \"secretaria@universidad.edu\"\n}"
+					"raw": "{\n    \"code\": \"NOT-001\",\n    \"userId\": 1,\n    \"message\": \"Sus calificaciones de Matemáticas han sido publicadas.\",\n    \"type\": \"GRADE_PUBLICATION\",\n    \"emailAddress\": \"juan.perez@universidad.edu\",\n    \"subject\": \"Publicación de Calificaciones\",\n    \"ccList\": \"secretaria@universidad.edu\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost:8080/api/notifications/email",
@@ -48,7 +78,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"code\": \"NOT-002\",\n    \"recipient\": \"Maria Lopez\",\n    \"message\": \"Recordatorio: El pago de su matrícula vence mañana.\",\n    \"type\": \"TUITION_REMINDER\",\n    \"phoneNumber\": \"+573001234567\",\n    \"carrier\": \"Claro\"\n}"
+					"raw": "{\n    \"code\": \"NOT-002\",\n    \"userId\": 1,\n    \"message\": \"Recordatorio: El pago de su matrícula vence mañana.\",\n    \"type\": \"TUITION_REMINDER\",\n    \"phoneNumber\": \"+573001234567\",\n    \"carrier\": \"Claro\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost:8080/api/notifications/sms",
@@ -78,7 +108,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"code\": \"NOT-003\",\n    \"recipient\": \"Carlos Ruiz\",\n    \"message\": \"La clase de Física de las 2:00 PM ha sido cancelada.\",\n    \"type\": \"CLASS_CANCELLATION\",\n    \"deviceToken\": \"token_abc_123\",\n    \"appVersion\": \"2.4.0\",\n    \"priority\": \"HIGH\"\n}"
+					"raw": "{\n    \"code\": \"NOT-003\",\n    \"userId\": 1,\n    \"message\": \"La clase de Física de las 2:00 PM ha sido cancelada.\",\n    \"type\": \"CLASS_CANCELLATION\",\n    \"deviceToken\": \"token_abc_123\",\n    \"appVersion\": \"2.4.0\",\n    \"priority\": \"HIGH\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost:8080/api/notifications/mobile",

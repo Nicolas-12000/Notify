@@ -3,13 +3,14 @@
 Este proyecto es una implementación de un sistema de notificaciones para una universidad, desarrollado como parte de una tarea de **Programación Orientada a Objetos (POO)**. El objetivo es demostrar la aplicación de principios sólidos de diseño y patrones de arquitectura en Java con Spring Boot.
 
 ## 🚀 Propósito del Proyecto
-El sistema permite gestionar y enviar diferentes tipos de notificaciones (Calificaciones, Matrícula, Cancelación de Clases, Eventos) a través de múltiples canales (Email, SMS, Notificaciones Móviles).
+El sistema permite gestionar y enviar diferentes tipos de notificaciones a usuarios con roles específicos (**Estudiante, Profesor, Administrativo**) a través de múltiples canales.
 
 ### Principios de POO Aplicados:
 - **Abstracción**: Uso de clases abstractas para definir el comportamiento común de las notificaciones.
-- **Herencia (JOINED)**: Implementación de una jerarquía de clases para especializar los canales de notificación, utilizando una estrategia de base de datos normalizada.
-- **Polimorfismo**: Uso del patrón **Strategy** para el envío de mensajes, donde cada canal tiene su propia lógica de ejecución.
-- **Encapsulamiento**: Protección de datos mediante modificadores de acceso y uso de DTOs para la comunicación con la API.
+- **Herencia (JOINED)**: Jerarquía de clases para especializar los canales.
+- **Asociaciones**: Relación entre `Notification` y `User` para identificar el destinatario y sus roles.
+- **Polimorfismo**: Uso del patrón **Strategy** para el envío de mensajes.
+- **Encapsulamiento**: Uso de DTOs y modificadores de acceso.
 - **Principios SOLID**:
     - *S (Responsabilidad Única)*: Cada clase tiene una tarea clara.
     - *O (Abierto/Cerrado)*: Fácil de extender para nuevos canales (ej. WhatsApp) sin modificar el núcleo.

@@ -16,7 +16,8 @@ import java.time.LocalDateTime;
 public class NotificationResponseDto {
     private Long id;
     private String code;
-    private String recipient;
+    private String recipientName;
+    private String recipientRole;
     private String message;
     private LocalDateTime sentDate;
     private NotificationStatus status;

@@ -26,8 +26,9 @@ public abstract class Notification {
     @Column(nullable = false)
     protected String code;
 
-    @Column(nullable = false)
-    protected String recipient;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    protected User recipient;
 
     @Column(nullable = false, length = 1000)
     protected String message;
